@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pessoas Cadastradas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu"></div> <!-- Aqui o menu será injetado -->
+  <!-- <h1>Cadastro de Pessoas</h1>
+  <input id="nome" placeholder="Nome">
+  <input id="funcao" placeholder="Função">
+  <input id="hierarquia" placeholder="Hierarquia">
+  <button onclick="cadastrarPessoa(), listarPessoas()">Cadastrar</button> -->
+
+  <div class="card">
+    <h2>Cadastro de Pessoa</h2>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Nome</label>
+        <input id="nome" placeholder="Ex: João Silva">
+      </div>
+
+      <div class="form-group">
+        <label>Função</label>
+        <input id="funcao" placeholder="Ex: Enfermeiro, Médico">
+      </div>
+
+      <div class="form-group">
+        <label>Hierarquia</label>
+        <input id="hierarquia" placeholder="Ex: Sênior, Júnior">
+      </div>
+
+    </div>
+
+    <div class="acoes">
+      <button class="btn-primary" onclick="cadastrarPessoa()">Salvar</button>
+      <button class="btn-secondary" onclick="cancelarEdicaoPessoa()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Lista de Pessoas</h2>
+
+    <table id="tabelaPessoas">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Função</th>
+          <th>Hierarquia</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+
+
+  <script src="eel.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pessoas.js"></script>
+</body>
+</html>

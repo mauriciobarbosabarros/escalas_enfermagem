@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Inventário de Medicamentos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="menu"></div>
+
+<!-- <h1>Cadastro de Medicamentos</h1>
+
+<input id="nomeMed" placeholder="Nome Comercial">
+<input id="composicaoMed" placeholder="Composição">
+<input id="eanMed" placeholder="EAN">
+
+<input id="unidadeMed" placeholder="Unidade (cx, fr, amp)">
+<input id="quantidadeMed" type="number" placeholder="Quantidade">
+
+<input id="loteMed" placeholder="Lote">
+<input id="classeMed" placeholder="Classe Terapêutica">
+
+<label>Fabricação</label>
+<input id="fabricacaoMed" type="date">
+
+<label>Validade</label>
+<input id="validadeMed" type="date">
+
+<input id="controleMed" placeholder="Controle (Controlado / Livre)">
+
+<button id="botaoSalvarMed" onclick="salvarMedicamento()">Cadastrar</button>
+
+<button onclick="filtrarMedicamentos()">Filtrar</button>
+<button onclick="listarMedicamentos()">Limpar</button>
+<select id="statusFiltro">
+    <option value="">Todos Status</option>
+    <option value="vencido">Vencido</option>
+    <option value="vencendo">Vencendo</option>
+    <option value="ok">OK</option>
+</select>
+
+<button id="botaoCancelarMed" onclick="cancelarEdicaoMed()" style="display:none;">
+  Cancelar
+</button> -->
+
+
+<div class="card">
+  <h2>Cadastro de Medicamentos</h2>
+
+  <div class="form-grid">
+
+    <div class="form-group">
+      <label>Nome Comercial</label>
+      <input id="nomeMed" placeholder="Ex: Paracetamol 500mg">
+    </div>
+
+    <div class="form-group">
+      <label>Composição</label>
+      <input id="composicaoMed" placeholder="Ex: Paracetamol">
+    </div>
+
+    <div class="form-group">
+      <label>EAN</label>
+      <input id="eanMed" placeholder="Código de barras">
+    </div>
+
+    <div class="form-group">
+      <label>Unidade</label>
+      <input id="unidadeMed" placeholder="Ex: cx, fr, amp">
+    </div>
+
+    <div class="form-group">
+      <label>Quantidade</label>
+      <input id="quantidadeMed" type="number" min="0">
+    </div>
+
+    <div class="form-group">
+      <label>Lote</label>
+      <input id="loteMed">
+    </div>
+
+    <div class="form-group">
+      <label>Classe Terapêutica</label>
+      <input id="classeMed">
+    </div>
+
+    <div class="form-group">
+      <label>Data de Fabricação</label>
+      <input id="fabricacaoMed" type="date">
+    </div>
+
+    <div class="form-group">
+      <label>Validade</label>
+      <input id="validadeMed" type="date">
+    </div>
+
+    <div class="form-group">
+      <label>Controle</label>
+      <input id="controleMed" placeholder="Controlado / Livre">
+    </div>
+
+    
+
+  </div>
+
+  <div class="acoes">
+    <button class="btn-primary" id="botaoSalvarMed" onclick="salvarMedicamento()">Salvar</button>
+    <button class="btn-secondary" id="botaoCancelarMed" onclick="cancelarEdicaoMed()" style="display:none;">Cancelar</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Filtros</h2>
+
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Status</label>
+      <select id="statusFiltro">
+        <option value="">Todos</option>
+        <option value="vencido">Vencido</option>
+        <option value="vencendo">Vencendo</option>
+        <option value="ok">OK</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="acoes">
+    <button class="btn-primary" onclick="filtrarMedicamentos()">Filtrar</button>
+    <button class="btn-secondary" onclick="listarMedicamentos()">Limpar</button>
+  </div>
+</div>
+
+
+<div class="card">
+  <h2>Estoque de Medicamentos</h2>
+
+  <div id="dashboardKPIsMed" style="display:flex; gap:15px; margin-bottom:15px;"></div>
+
+  <table id="tabelaMedicamentos">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Composição</th>
+        <th>EAN</th>
+        <th>Unidade</th>
+        <th>Qtd</th>
+        <th>Lote</th>
+        <th>Classe</th>
+        <th>Fab.</th>
+        <th>Validade</th>
+        <th>Controle</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script src="eel.js"></script>
+<script src="js/main.js"></script>
+<script src="js/medicamentos.js"></script>
+
+</body>
+</html>

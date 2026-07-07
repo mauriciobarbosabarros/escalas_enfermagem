@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestão de Escalas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu"></div>
+
+  <!-- Formulário de criação -->
+
+  <div class="card">
+    <h2>Cadastro de Escala</h2>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Data</label>
+        <input id="data" type="date">
+      </div>
+
+      <div class="form-group">
+        <label>Hora Início</label>
+        <input id="horaInicio" type="time">
+      </div>
+
+      <div class="form-group">
+        <label>Hora Fim</label>
+        <input id="horaFim" type="time">
+      </div>
+
+      <div class="form-group">
+        <label>Pessoa</label>
+        <select id="pessoaSelect"></select>
+      </div>
+
+      <div class="form-group">
+        <label>Atividade</label>
+        <select id="atividadeSelect"></select>
+      </div>
+    </div>
+
+    <div class="acoes">
+      <button class="btn-primary" onclick="salvarEscala()">Salvar</button>
+      <button class="btn-secondary" onclick="cancelarEdicao()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- <h1>Criar Escala</h1>
+  <input id="data" type="date">
+  <input id="horaInicio" type="time">
+  <input id="horaFim" type="time">
+
+  <select id="pessoaSelect"></select>
+  <select id="atividadeSelect"></select> -->
+  <!-- <button id="botaoSalvar" onclick="salvarEscala()">Criar Escala</button>
+  <button id="botaoCancelar" onclick="cancelarEdicao()" style="display:none;">Cancelar</button> -->
+
+  <!-- Lista de escalas -->
+  <h1>Escalas</h1>
+  <div class="tabela-scroll"></div>
+      <table id="tabelaEscalas">
+          <thead>
+              <tr>
+                  <th>Data</th>
+                  <th>Início</th>
+                  <th>Fim</th>
+                  <th>Pessoa</th>
+                  <th>Atividade</th>
+                  <th>Ações</th>
+              </tr>
+          </thead>
+        <tbody></tbody>
+      </table>
+  </div>  
+ 
+
+  <!-- Filtro e Gantt -->
+  <h1>Visualização das Escalas</h1>
+   <div id="dashboardKPIs" style="display:flex; gap:20px; margin-bottom:20px;"></div>
+  <div>
+    <label>De: <input id="dataInicioFiltro" type="date"></label>
+    <label>Até: <input id="dataFimFiltro" type="date"></label>
+    <button onclick="filtrarEscalas()">Filtrar</button>
+    <button onclick="toggleExpandirTudo()" id="btnToggleTimeline"> Expandir tudo </button>
+
+  </div>
+
+  <div id="ganttContainer" class="gantt"></div>
+
+  <!-- Script único -->
+  <script src="eel.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/escalas.js"></script>
+</body>
+</html>

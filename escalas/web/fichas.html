@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha de Verificação do Desenvolvimento</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .secao-ficha { background: var(--bg-card, #fff); padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 10px; }
+        .bloco-pergunta { background: #f9f9f9; padding: 15px; border-radius: 6px; margin-bottom: 15px; border-left: 5px solid #820ad1; }
+        body.dark-mode .bloco-pergunta { background: #2d2d2d; }
+        
+        /* Badge para mostrar a idade calculada automaticamente */
+        .badge-idade { display: inline-block; padding: 6px 12px; background: #820ad1; color: white; border-radius: 4px; font-weight: bold; margin-top: 5px; font-size: 14px; }
+        
+        /* Alerta Clínico de Risco */
+        .alerta-risco { display: none; background: #ffebee; color: #c62828; border-left: 5px solid #c62828; padding: 15px; border-radius: 6px; margin-bottom: 15px; font-weight: bold; }
+        body.dark-mode .alerta-risco { background: #3e2723; color: #ff8a80; }
+
+        .btn-atalho { background: #f3e8ff; color: #820ad1; border: 1px solid #820ad1; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; margin-top: 5px; transition: 0.2s; }
+        .btn-atalho:hover { background: #820ad1; color: white; }
+    </style>
+</head>
+<body>
+    <div id="menu"></div>
+
+    <div class="container">
+        <h2>📋 Ficha de Verificação (Orientação de Cuidados)</h2>
+        <hr>
+
+        <!-- Alerta Clínico de Vulnerabilidade -->
+        <div id="alertaClinico" class="alerta-risco">
+            ⚠️ ATENÇÃO: Múltiplos indicadores de risco ou condutas negativas detectados. Agende o retorno prioritário para esta criança!
+        </div>
+
+        <form id="formFicha" onsubmit="event.preventDefault();">
+            <!-- SEÇÃO 1: DADOS GERAIS -->
+            <div class="secao-ficha">
+                <h3>👶 Dados Gerais da Criança e Cuidador</h3>
+                <div class="grid-inputs">
+                    <div>
+                        <label>Data de Registro:</label>
+                        <input type="date" id="dataFicha" required>
+                    </div>
+                    <div>
+                        <label>Nome da Criança:</label>
+                        <input type="text" id="nomeCrianca" required placeholder="Ex: João">
+                    </div>
+                    <div>
+                        <label>Sobrenome:</label>
+                        <input type="text" id="sobrenomeCrianca" placeholder="Ex: Silva">
+                    </div>
+                    <div>
+                        <label>Data de Nascimento:</label>
+                        <!-- 🔥 Mudança estrutural: Calendário em vez de input numérico -->
+                        <input type="date" id="dataNascimento" required onchange="atualizarIdadeEPerguntas()">
+                        <div id="badgeIdadeCalculada" class="badge-idade">Idade: --</div>
+                    </div>
+                </div>
+                <div class="grid-inputs">
+                    <div>
+                        <label>Nome do Cuidador:</label>
+                        <input type="text" id="nomeCuidador" placeholder="Ex: Maria Maria">
+                    </div>
+                    <div>
+                        <label>Parentesco:</label>
+                        <select id="parentescoCuidador">
+                            <option value="Mãe">Mãe</option>
+                            <option value="Pai">Pai</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <label>Endereço / Comunidade:</label>
+                        <input type="text" id="enderecoComunidade" placeholder="Ex: Bairro Central, Rua 4">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 2: OBSERVAÇÃO -->
+            <div class="secao-ficha">
+                <h3>👁️ 1. Identifique Práticas e Oriente (OBSERVE)</h3>
+                
+                <div class="bloco-pergunta">
+                    <strong>Como os pais ou cuidadores demonstram que estão atentos aos movimentos da criança?</strong>
+                    <select id="obsMovimentos" onchange="analisarAlertasClinicos()">
+                        <option value="Elogiar">🟢 Elogiar: Demonstra atenção aos movimentos</option>
+                        <option value="Auxiliar">🟡 Auxiliar: Não demonstra atenção / Apoiar resolução</option>
+                    </select>
+                </div>
+
+                <div class="bloco-pergunta">
+                    <strong>Como o cuidador conforta a criança e demonstra amor?</strong>
+                    <select id="obsConforto" onchange="analisarAlertasClinicos()">
+                        <option value="Elogiar">🟢 Elogiar: Conforta e demonstra carinho</option>
+                        <option value="Auxiliar">🟡 Auxiliar: Não conforta ou não demonstra amor</option>
+                    </select>
+                </div>
+
+                <div class="bloco-pergunta">
+                    <strong>Como o cuidador corrige a criança?</strong>
+                    <select id="obsCorrecao" onchange="analisarAlertasClinicos()">
+                        <option value="Elogiar">🟢 Elogiar: Corrige de forma adequada</option>
+                        <option value="Auxiliar">🟡 Auxiliar: Corrige de forma negativa</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 3: PERGUNTE E ESCUTE (DINÂMICO) -->
+            <div class="secao-ficha">
+                <h3>🗣️ 2. Pergunte e Escute</h3>
+                <p id="avisoIdade" style="color: #777; font-weight: 500;">Informe a data de nascimento da criança para visualizar o questionário clínico correto.</p>
+
+                <!-- Bloco de Menos de 4 Meses -->
+                <div id="blocoMenos4Meses" style="display:none;">
+                    <h4 style="color:#820ad1; margin-bottom:10px;">🍼 Bloco Clínico: Crianças com menos de 4 meses</h4>
+                    <div class="bloco-pergunta">
+                        <strong>Como você brinca com seu bebê?</strong>
+                        <select id="pergBrincarMenos4"><option value="Elogiar">🟢 Elogiar: Brinca de forma carinhosa e segura</option><option value="Auxiliar">🟡 Auxiliar: Não brinca ou evita interações</option></select>
+                    </div>
+                    <div class="bloco-pergunta">
+                        <strong>Como você conversa com seu bebê?</strong>
+                        <select id="pergConversarMenos4"><option value="Elogiar">🟢 Elogiar: Conversa, canta ou fala com o bebê</option><option value="Auxiliar">🟡 Auxiliar: Não conversa ou não estimula sons</option></select>
+                    </div>
+                    <div class="bloco-pergunta">
+                        <strong>Como você faz seu bebê sorrir?</strong>
+                        <select id="pergSorrirMenos4"><option value="Elogiar">🟢 Elogiar: Faz o bebê sorrir com carinho e brincadeiras</option><option value="Auxiliar">🟡 Auxiliar: Não tenta ou não consegue estimular</option></select>
+                    </div>
+                </div>
+
+                <!-- Bloco de 6 Meses ou Mais -->
+                <div id="blocoMais6Meses" style="display:none;">
+                    <h4 style="color:#820ad1; margin-bottom:10px;">🧸 Bloco Clínico: Crianças com 6 meses ou mais</h4>
+                    <div class="bloco-pergunta">
+                        <strong>Como você brinca com seu filho?</strong>
+                        <select id="pergBrincarMais6"><option value="Elogiar">🟢 Elogiar: Brinca de forma ativa e segura</option><option value="Auxiliar">🟡 Auxiliar: Não brinca ou não estimula movimentos</option></select>
+                    </div>
+                    <div class="bloco-pergunta">
+                        <strong>Como você conversa com seu filho?</strong>
+                        <select id="pergConversarMais6"><option value="Elogiar">🟢 Elogiar: Conversa, responde sons e incentiva palavras</option><option value="Auxiliar">🟡 Auxiliar: Não conversa ou ignora tentativas</option></select>
+                    </div>
+                    <div class="bloco-pergunta">
+                        <strong>Como você faz seu filho sorrir?</strong>
+                        <select id="pergSorrirMais6"><option value="Elogiar">🟢 Elogiar: Faz o bebê sorrir com brincadeiras e afeto</option><option value="Auxiliar">🟡 Auxiliar: Não estimula ou não demonstra interesse</option></select>
+                    </div>
+                    <div class="bloco-pergunta">
+                        <strong>Como você acha que seu filho está aprendendo?</strong>
+                        <select id="pergAprendizadoMais6"><option value="Elogiar">🟢 Elogiar: Observa e valoriza o aprendizado da criança</option><option value="Auxiliar">🟡 Auxiliar: Não percebe ou não valoriza sinais</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 4: RETORNO COM DATA INTEGRAL -->
+            <div class="secao-ficha">
+                <h3>🗓️ 3. Agendamento de Retorno</h3>
+                <div style="max-width: 300px;">
+                    <label>Data Escolhida para Retorno:</label>
+                    <!-- 🔥 Mudança estrutural: Calendário para precisão cronológica do retorno -->
+                    <input type="date" id="dataRetorno">
+                    <button type="button" class="btn-atalho" onclick="definirRetornoSemanas(1)">+ Recomendar 7 Dias (1 semana)</button>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <button type="button" class="btn-primary" onclick="gravarFicha()">Salvar Ficha</button>
+                <button type="reset" class="btn-secondary" onclick="limparFicha()">Limpar Formulário</button>
+            </div>
+        </form>
+
+        <!-- 📊 HISTÓRICO DE REGISTROS EMITIDOS -->
+        <div class="secao-ficha">
+            <h3>🗄️ Histórico de Fichas Emitidas</h3>
+            <table id="tabelaFichas" style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                <thead>
+                    <tr style="background-color: #820ad1; color: white; text-align: left;">
+                        <th style="padding: 10px;">Data Registro</th>
+                        <th style="padding: 10px;">Criança</th>
+                        <th style="padding: 10px;">Nascimento</th>
+                        <th style="padding: 10px;">Cuidador (Parentesco)</th>
+                        <th style="padding: 10px;">Retorno Previsto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Inserção via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="eel.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/fichas.js"></script>
+</body>
+</html>

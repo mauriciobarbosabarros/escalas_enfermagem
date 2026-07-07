@@ -1,0 +1,618 @@
+/* ---------------- VARIÁVEIS DE TEMA ---------------- */
+:root {
+  --primary: #820ad1;
+  --primary-hover: #6e08b1;
+  --background: #f8f8f8;
+  --background-alt: #be9ce0;
+  --text: #333;
+  --border: #ddd;
+  --shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* ---------------- ANIMAÇÃO GLOBAL ---------------- */
+button,
+input,
+select,
+.header-data,
+.gantt-bar,
+tr {
+  transition: all 0.15s ease-in-out;
+}
+
+
+
+
+/* ---------- CARD ---------- */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+
+/* ---------- GRID FORM ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: #666;
+}
+
+/* ---------- BOTÕES ---------- */
+.btn-primary {
+  background: #820ad1;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.btn-secondary {
+  background: #ccc;
+  color: #333;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.acoes {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- TOAST ---------- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #333;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.3s;
+  z-index: 9999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+
+/* ---------------- MENU FIXO ---------------- */
+nav {
+  background-color: var(--text);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  z-index: 1000;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+nav ul li {
+  margin-right: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+.badgeMedicamentos {
+  background: red;
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 12px;
+  margin-left: 5px;
+  display: none;
+}
+
+/* ---------------- AJUSTES GERAIS ---------------- */
+body {
+  margin-top: 60px;
+  font-family: Arial, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+}
+
+h1 {
+  color: var(--text);
+  margin-top: 20px;
+}
+
+input,
+select {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 6px;
+  background: #fff;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 4px rgba(130, 10, 209, 0.3);
+}
+
+/* ---------------- BOTÕES ---------------- */
+button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* ---------------- TABELAS ---------------- */
+table {
+  border-collapse: collapse;
+  font-size: 13px;
+  width: 100%;
+  margin-top: 10px;
+  background: white;
+  border-radius: 10px;
+  overflow-x: auto;
+  /* responsivo */
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+.tabela-scroll {
+  max-height: 250px;
+  border: 1px solid var(--border);
+}
+
+thead {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+thead th {
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+tbody {
+  display: block;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  height: 24px;
+}
+
+
+td,
+th {
+  height: 20px;
+  padding: 2px 4px;
+  font-size: 12px;
+  line-height: 1.2;
+  border: 1px solid #ccc;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--background-alt);
+}
+
+tbody tr:hover {
+  background: #f3e8ff;
+  box-shadow: inset 0 0 6px rgba(130, 10, 209, 0.2);
+}
+
+/* ---------------- HEADER DAS DATAS ---------------- */
+.header-data {
+  background: #f3e8ff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-weight: bold;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.header-data:hover {
+  background: #e9d5ff;
+}
+
+/* ---------------- GANTT ---------------- */
+.gantt {
+  position: relative;
+  width: 100%;
+  border: 1px solid #fff;
+  padding: 20px;
+  background: #fff;
+  margin-top: 30px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.gantt-row {
+  position: relative;
+  height: 40px;
+  font-size: 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.gantt-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  line-height: 40px;
+}
+
+.gantt-bar {
+  position: absolute;
+  height: 30px;
+  color: white;
+  text-align: center;
+  font-size: 12px;
+  border-radius: 4px;
+  line-height: 30px;
+  padding: 0 5px;
+  box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.gantt-bar .tooltip {
+  visibility: hidden;
+  width: max-content;
+  max-width: 250px;
+  background-color: #333;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  position: absolute;
+  z-index: 1001;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.gantt-bar:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ---------------- LEGENDA ---------------- */
+.legend-item.vacinacao {
+  background-color: #ffffff;
+}
+
+.legend-item.triagem {
+  background-color: #2196F3;
+}
+
+.legend-item.consulta {
+  background-color: #FF9800;
+}
+
+.legend-item.outros {
+  background-color: #9C27B0;
+}
+
+/* ---------------- KPI ---------------- */
+.kpi-card {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 120px;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+.kpi-card strong {
+  color: var(--primary);
+}
+
+
+/* ---------------- DARK MODE ---------------- */
+body.dark-mode {
+  --primary: #bb86fc;
+  --primary-hover: #9b6de0;
+  --background: #121212;
+  --background-alt: #1e1e1e;
+  --text: #e0e0e0;
+  --border: #333;
+  --shadow: rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode nav {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode table {
+  background: #1e1e1e;
+}
+
+body.dark-mode thead th {
+  background: var(--primary);
+  color: #fff;
+}
+
+body.dark-mode tbody tr:nth-child(even) {
+  background: #1a1a1a;
+}
+
+body.dark-mode .header-data {
+  background: #2a2a2a;
+  color: var(--primary);
+}
+
+body.dark-mode .gantt {
+  background: #1e1e1e;
+  border: 1px solid #333;
+}
+
+body.dark-mode .kpi-card {
+  background: #1e1e1e;
+  color: var(--text);
+}
+
+/* ------------ Desenho Corpo -------------*/
+
+.person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* Cabeça */
+.head {
+  width: 60px;
+  height: 60px;
+  background: black;
+  border-radius: 50%;
+}
+
+/* Tronco */
+.torso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -1px;
+}
+
+.shoulders,
+.chest,
+.abdomen,
+.groin {
+  width: 60px;
+  background: black;
+  margin-top: 1px;
+}
+
+.shoulders {
+  border-radius: 5px 5px 0px 0px;
+}
+
+
+.shoulders {
+  height: 25px;
+}
+
+.chest {
+  height: 35px;
+}
+
+.abdomen {
+  height: 35px;
+}
+
+.groin {
+  height: 25px;
+}
+
+/* Braços */
+.arms {
+  position: absolute;
+  top: 205px;
+  /* ajusta conforme necessário */
+  display: flex;
+  justify-content: center;
+  gap: 55px;
+  pointer-events: none;
+  /* braços não capturam o mouse */
+}
+
+
+.arm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  /* mas cada braço ainda pode ter hover */
+}
+
+
+.upper-arm,
+.forearm,
+.hand {
+  background: black;
+  margin-top: 1px;
+}
+
+
+.upper-arm,
+.forearm {
+  width: 13px;
+}
+
+
+.left-arm .upper-arm {
+  width: 13px;
+  border-radius: 20px 0px 0px 0px;
+}
+
+.right-arm .upper-arm {
+  width: 13px;
+  border-radius: 0px 20px 0px 0px;
+}
+
+.hand {
+  width: 20px;
+  border-radius: 0px 0px 10px 10px;
+}
+
+
+.upper-arm {
+  height: 50px;
+}
+
+.forearm {
+  height: 40px;
+}
+
+.hand {
+  height: 20px;
+}
+
+/* Pernas */
+.legs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 0px;
+}
+
+.leg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.thigh,
+.shin,
+.ankle,
+.foot {
+  background: black;
+  border-radius: 10px;
+  margin-top: 1px;
+}
+
+.thigh,
+.shin,
+.ankle {
+  width: 22px;
+}
+
+.foot {
+  width: 25px;
+}
+
+.thigh {
+  height: 45px;
+}
+
+.shin {
+  height: 45px;
+}
+
+.ankle {
+  height: 20px;
+}
+
+.foot {
+  height: 20px;
+}
+
+
+/* Estilo padrão */
+.head,
+.shoulders,
+.chest,
+.abdomen,
+.groin,
+.upper-arm,
+.forearm,
+.hand,
+.thigh,
+.shin,
+.ankle,
+.foot {
+  background: black;
+  transition: background 0.3s ease;
+  /* animação suave */
+}
+
+/* Hover para todas as partes */
+.head:hover,
+.shoulders:hover,
+.chest:hover,
+.abdomen:hover,
+.groin:hover,
+.upper-arm:hover,
+.forearm:hover,
+.hand:hover,
+.thigh:hover,
+.shin:hover,
+.ankle:hover,
+.foot:hover {
+  background: crimson;
+  /* cor ao passar o mouse */
+}

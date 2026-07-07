@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Teste - Desenho Pessoa</title>
+    <!-- 1. Puxa o seu CSS global -->
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <!-- 2. A div onde o main.js vai injetar o menu -->
+    <div id="menu"></div>
+
+    <div class="container">
+        <h2>🎨 Desenho da Pessoa (Página de Teste)</h2>
+        <div class="card">
+          <div class="form-grid">
+            <div class="form-group">
+
+            <div class="person">
+              <div class="head"></div>
+
+              <div class="torso">
+                <div class="shoulders"></div>
+                <div class="chest"></div>
+                <div class="abdomen"></div>
+                <div class="groin"></div>
+              </div>
+
+              <div class="arms">
+                <div class="arm left-arm">
+                  <div class="upper-arm"></div>
+                  <div class="forearm"></div>
+                  <div class="hand"></div>
+                </div>
+                <div class="arm right-arm">
+                  <div class="upper-arm"></div>
+                  <div class="forearm"></div>
+                  <div class="hand"></div>
+                </div>
+              </div>
+
+              <div class="legs">
+                <div class="leg left-leg">
+                  <div class="thigh"></div>
+                  <div class="shin"></div>
+                  <div class="ankle"></div>
+                  <div class="foot"></div>
+                </div>
+                <div class="leg right-leg">
+                  <div class="thigh"></div>
+                  <div class="shin"></div>
+                  <div class="ankle"></div>
+                  <div class="foot"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+    </div>
+
+    <!-- 3. Scripts obrigatórios para a arquitetura funcionar -->
+    <script src="eel.js"></script>         <!-- Comunicação com o Python -->
+    <script src="js/main.js"></script>     <!-- Injeta o menu e carrega Toasts -->
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            // Garante que a função global do seu main.js seja executada
+            if (typeof carregarMenu === "function") {
+                await carregarMenu();
+            }
+        });
+    </script>
+    
+    <!-- 4. Se você criar um JS específico para essa página depois, coloque aqui: -->
+    <!-- <script src="js/desenho_pessoa.js"></script> -->
+</body>
+</html>
